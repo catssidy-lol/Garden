@@ -1,6 +1,6 @@
 # Garden
 
-A tiny shared garden: visitors plant flowers, wait for them to grow, and harvest them together in real time.
+A moonlit shared garden: visitors leave wishes as glowing flowers for the next person to discover. Updates are shared in real time.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The garden state is held in memory, so it resets when the server restarts.
+Open [http://localhost:3000](http://localhost:3000). Garden wishes are held in memory, so they reset when the server restarts.
 
 ## Deploy on Render
 

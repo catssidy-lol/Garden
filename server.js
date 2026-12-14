@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const express = require("express");
 const http = require("http");
 const path = require("path");
@@ -5,33 +6,19 @@ const { WebSocketServer, WebSocket } = require("ws");
 
 const app = express();
 const server = http.createServer(app);
-const webSocketServer = new WebSocketServer({ server });
+const webSocketServer = new WebSocketServer({ server, maxPayload: 4096 });
 const port = Number(process.env.PORT) || 3000;
-const garden = Array.from({ length: 25 }, (_, index) => ({
-  id: index,
-  plantedAt: null,
-}));
-const GROW_TIME_MS = 15_000;
+const wishes = [];
+const MAX_WISH_LENGTH = 120;
 
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_request, response) => response.send("ok"));
 
 function getGardenState() {
-  const now = Date.now();
   return {
-    plots: garden.map(({ id, plantedAt }) => ({
-      id,
-      plantedAt,
-      readyAt: plantedAt === null ? null : plantedAt + GROW_TIME_MS,
-      isReady: plantedAt !== null && now >= plantedAt + GROW_TIME_MS,
-    })),
+    wishes,
+    gardeners: webSocketServer.clients.size,
   };
-}
-
-function sendState(socket) {
-  if (socket.readyState === WebSocket.OPEN) {
-    socket.send(JSON.stringify({ type: "state", garden: getGardenState() }));
-  }
 }
 
 function broadcastState() {
@@ -48,7 +35,8 @@ function sendError(socket, message) {
 }
 
 webSocketServer.on("connection", (socket) => {
-  sendState(socket);
+  socket.send(JSON.stringify({ type: "state", garden: getGardenState() }));
+  broadcastState();
 
   socket.on("message", (rawMessage) => {
     let message;
@@ -59,25 +47,31 @@ webSocketServer.on("connection", (socket) => {
       return;
     }
 
-    const { type, plotId } = message;
-    if (!Number.isInteger(plotId) || plotId < 0 || plotId >= garden.length) {
-      sendError(socket, "Choose a valid garden plot.");
+    if (!message || typeof message !== "object" || Array.isArray(message)) {
+      sendError(socket, "That action could not be understood.");
       return;
     }
 
-    const plot = garden[plotId];
-    if (type === "plant") {
-      if (plot.plantedAt !== null) {
-        sendError(socket, "That plot is already growing a flower.");
+    if (message.type === "add-wish") {
+      if (typeof message.text !== "string") {
+        sendError(socket, "Write a wish before sending it.");
         return;
       }
-      plot.plantedAt = Date.now();
-    } else if (type === "harvest") {
-      if (plot.plantedAt === null || Date.now() < plot.plantedAt + GROW_TIME_MS) {
-        sendError(socket, "That flower is not ready to harvest yet.");
+
+      const text = message.text.trim();
+      if (text.length === 0 || text.length > MAX_WISH_LENGTH) {
+        sendError(socket, `Wishes must be between 1 and ${MAX_WISH_LENGTH} characters.`);
         return;
       }
-      plot.plantedAt = null;
+
+      wishes.push({
+        id: crypto.randomUUID(),
+        text,
+        x: 8 + Math.random() * 84,
+        y: 10 + Math.random() * 80,
+      });
+    } else if (message.type === "clear-garden") {
+      wishes.length = 0;
     } else {
       sendError(socket, "That garden action is not supported.");
       return;
@@ -85,10 +79,9 @@ webSocketServer.on("connection", (socket) => {
 
     broadcastState();
   });
-});
 
-const growthTimer = setInterval(broadcastState, 1000);
-growthTimer.unref();
+  socket.on("close", broadcastState);
+});
 
 server.listen(port, "0.0.0.0", () => {
   console.log(`Garden is listening on port ${port}`);

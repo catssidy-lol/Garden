@@ -3,15 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f5eb">
-    <title>Garden — grow together</title>
+    <meta name="theme-color" content="#03070d">
+    <title>Garden — a little space to grow together</title>
     <style>
       :root {
-        color-scheme: light;
-        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-        color: #233a2b;
-        background: #f6f5eb;
+        color-scheme: dark;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #e7f2ff;
+        background: #03070d;
         font-synthesis: none;
+        font-optical-sizing: auto;
       }
 
       * { box-sizing: border-box; }
@@ -20,154 +21,387 @@
         min-width: 320px;
         min-height: 100vh;
         margin: 0;
+        overflow-x: hidden;
         background:
-          radial-gradient(ellipse at 10% 12%, #e6edda 0, transparent 35%),
-          radial-gradient(ellipse at 90% 82%, #e8eedc 0, transparent 32%),
-          #f6f5eb;
+          radial-gradient(ellipse at 50% 43%, rgb(10 25 48 / 25%), transparent 48%),
+          #03070d;
       }
 
       main {
-        width: min(100% - 32px, 760px);
+        width: min(496px, calc(100% - 32px));
         margin: 0 auto;
-        padding: 48px 0 56px;
+        padding: 21px 0 42px;
       }
 
       header { text-align: center; }
 
       .eyebrow {
-        margin: 0 0 10px;
-        color: #66805f;
-        font-size: 0.75rem;
+        display: inline-block;
+        margin: 0;
+        padding: 3px 9px;
+        border: 1px solid #163b5c;
+        border-radius: 999px;
+        background: #071324;
+        color: #80caff;
+        font-size: 7px;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.13em;
         text-transform: uppercase;
       }
 
       h1 {
-        margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(2.6rem, 8vw, 4.5rem);
-        font-weight: 500;
-        letter-spacing: -0.06em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 7px 0 0;
+        color: #f5f8ff;
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        line-height: 1.1;
+        text-shadow: 0 0 18px rgb(143 201 255 / 55%);
+      }
+
+      .moon {
+        position: relative;
+        display: inline-block;
+        width: 25px;
+        height: 25px;
+        overflow: hidden;
+        border: 1px solid #315779;
+        border-radius: 50%;
+        background: #071321;
+        box-shadow: 0 0 14px rgb(130 194 255 / 58%);
+      }
+
+      .moon::before {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #d7edff;
+        content: "";
+      }
+
+      .moon::after {
+        position: absolute;
+        top: 0;
+        left: 9px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #071321;
+        content: "";
       }
 
       .intro {
-        max-width: 440px;
-        margin: 14px auto 0;
-        color: #647064;
-        font-size: 1.05rem;
-        line-height: 1.6;
+        max-width: 310px;
+        margin: 10px auto 0;
+        color: #c3d4e9;
+        font-size: 8px;
+        line-height: 1.7;
       }
 
-      .garden-card {
-        margin-top: 32px;
-        padding: clamp(18px, 5vw, 34px);
-        border: 1px solid #e1e2d4;
-        border-radius: 24px;
-        background: rgb(255 255 250 / 85%);
-        box-shadow: 0 18px 55px rgb(52 68 43 / 9%);
+      .status-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        margin-top: 11px;
       }
 
-      .board-heading {
+      .status-pill {
+        padding: 4px 8px;
+        border: 1px solid #1b4367;
+        border-radius: 999px;
+        background: #071321;
+        color: #a9d8ff;
+        font-size: 7px;
+        line-height: 1.2;
+      }
+
+      #connection { color: #8bcfff; }
+      #connection.disconnected { color: #b6a8a0; }
+
+      .garden {
+        position: relative;
+        min-height: 298px;
+        margin-top: 13px;
+        overflow: hidden;
+        border: 1px solid #3184bd;
+        border-radius: 8px;
+        background:
+          radial-gradient(ellipse at 50% 75%, rgb(21 48 82 / 46%), transparent 52%),
+          linear-gradient(145deg, #0a1629 0%, #071021 52%, #09182c 100%);
+        box-shadow: inset 0 0 42px rgb(27 88 146 / 13%);
+      }
+
+      .garden::before,
+      .garden::after {
+        position: absolute;
+        z-index: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d9f0ff;
+        box-shadow: 0 0 5px 2px #8acbff, 0 0 16px 5px rgb(87 174 255 / 70%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .garden::before { top: -5px; left: 19%; }
+      .garden::after { top: -5px; left: 64%; }
+
+      .empty-note {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        padding: 6px 10px;
+        transform: translate(-50%, -50%);
+        border: 1px solid #2a435d;
+        border-radius: 999px;
+        background: rgb(5 13 24 / 78%);
+        color: #bdcfe1;
+        font-size: 8px;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .wishes {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+
+      .wish {
+        position: absolute;
+        display: grid;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .wish::before {
+        width: 5px;
+        height: 5px;
+        transform: rotate(45deg);
+        border-radius: 1px;
+        background: #d7efff;
+        box-shadow: 0 0 5px 2px #9bd5ff, 0 0 16px 5px rgb(99 183 255 / 72%);
+        content: "";
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .wish:hover::before,
+      .wish:focus-visible::before {
+        transform: rotate(45deg) scale(1.5);
+        box-shadow: 0 0 7px 3px #c4e7ff, 0 0 21px 8px rgb(99 183 255 / 90%);
+      }
+
+      .wish:focus-visible {
+        outline: 1px solid #83caff;
+        outline-offset: 1px;
+      }
+
+      .wish-message {
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        display: none;
+        width: max-content;
+        max-width: min(220px, 70vw);
+        padding: 7px 9px;
+        transform: translateX(-50%);
+        border: 1px solid #315779;
+        border-radius: 7px;
+        background: #071321;
+        color: #e4f1ff;
+        font-size: 10px;
+        line-height: 1.4;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .wish:hover .wish-message,
+      .wish:focus-visible .wish-message { display: block; }
+
+      .info-card {
+        width: min(410px, calc(100% - 42px));
+        min-height: 72px;
+        margin: 9px auto 0;
+        padding: 10px 12px 9px;
+        border: 1px solid #3476a5;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #0d1b2d, #07111f);
+        text-align: center;
+      }
+
+      .sparkle {
+        display: block;
+        color: #77caff;
+        font-size: 11px;
+        line-height: 1;
+        text-shadow: 0 0 9px #57b8ff;
+      }
+
+      .info-copy {
+        margin: 4px 0 8px;
+        color: #d1e4f7;
+        font-size: 7px;
+      }
+
+      .info-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      button { font: inherit; }
+
+      .button {
+        border: 1px solid #467daa;
+        border-radius: 4px;
+        background: linear-gradient(#17324d, #10243a);
+        color: #e4f3ff;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+
+      .button:hover:not(:disabled) {
+        border-color: #83caff;
+        background: #1b3c5a;
+      }
+
+      .button:focus-visible {
+        outline: 2px solid #83caff;
+        outline-offset: 2px;
+      }
+
+      .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      #sendWish {
+        padding: 5px 9px;
+        font-size: 8px;
+      }
+
+      #wishCount {
+        color: #a9d8ff;
+        font-size: 7px;
+      }
+
+      .action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 39px;
+        margin-top: 8px;
+        padding: 5px 8px;
+        border: 1px solid #223c56;
+        border-radius: 6px;
+        background: #07111d;
+      }
+
+      .action-hint {
+        margin: 0;
+        color: #bbd2e8;
+        font-size: 7px;
+      }
+
+      #clearGarden {
+        flex: 0 0 auto;
+        padding: 5px 9px;
+        font-size: 8px;
+      }
+
+      #message {
+        min-height: 1.2em;
+        margin: 7px 0 0;
+        color: #a9d8ff;
+        font-size: 9px;
+        text-align: center;
+      }
+
+      dialog {
+        width: min(360px, calc(100% - 32px));
+        padding: 20px;
+        border: 1px solid #3476a5;
+        border-radius: 10px;
+        background: #091525;
+        color: #e7f2ff;
+        box-shadow: 0 18px 70px rgb(0 0 0 / 65%);
+      }
+
+      dialog::backdrop { background: rgb(1 4 9 / 78%); }
+
+      dialog h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      dialog p {
+        margin: 0 0 14px;
+        color: #b7c9dc;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 88px;
+        resize: vertical;
+        padding: 10px;
+        border: 1px solid #315779;
+        border-radius: 6px;
+        background: #050d18;
+        color: #eef7ff;
+        font: inherit;
+        font-size: 13px;
+      }
+
+      textarea:focus-visible {
+        outline: 2px solid #83caff;
+        outline-offset: 1px;
+      }
+
+      .dialog-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-top: 12px;
       }
 
-      h2 {
-        margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.35rem;
-        font-weight: 500;
+      #characterCount { color: #91a7bc; font-size: 10px; }
+
+      .dialog-actions {
+        display: flex;
+        gap: 8px;
       }
 
-      #connection {
-        color: #70796d;
-        font-size: 0.8rem;
+      .dialog-actions .button {
+        padding: 7px 10px;
+        font-size: 11px;
       }
 
-      #connection::before {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        margin-right: 7px;
-        border-radius: 50%;
-        background: #d7a544;
-        content: "";
-      }
-
-      #connection.connected::before { background: #6b9b61; }
-
-      .plots {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: clamp(7px, 2vw, 13px);
-      }
-
-      .plot {
-        display: grid;
-        min-height: clamp(56px, 13vw, 94px);
-        place-items: center;
-        padding: 6px;
-        border: 1px solid #d5dbc6;
-        border-radius: 16px;
-        background: #edf0e3;
-        color: #47613e;
-        cursor: pointer;
-        font: inherit;
-        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
-      }
-
-      .plot:hover:not(:disabled) {
-        transform: translateY(-2px);
-        border-color: #9bab83;
-        background: #e6ecd9;
-      }
-
-      .plot:focus-visible {
-        outline: 3px solid #879b72;
-        outline-offset: 3px;
-      }
-
-      .plot:disabled { cursor: default; }
-      .plot.ready { border-color: #d9c690; background: #f4efd9; }
-
-      .flower {
-        display: block;
-        font-size: clamp(1.35rem, 5vw, 2.1rem);
-        line-height: 1;
-      }
-
-      .plot-label {
-        display: block;
-        margin-top: 5px;
-        color: #63715b;
-        font-size: clamp(0.55rem, 1.8vw, 0.72rem);
-      }
-
-      .instructions {
-        margin: 20px 0 0;
-        color: #73796e;
-        font-size: 0.9rem;
-        line-height: 1.5;
-        text-align: center;
-      }
-
-      #message {
-        min-height: 1.4em;
-        margin: 12px 0 0;
-        color: #9a5c43;
-        font-size: 0.88rem;
-        text-align: center;
-      }
-
-      footer {
-        margin-top: 22px;
-        color: #889083;
-        font-size: 0.78rem;
-        text-align: center;
+      @media (max-width: 420px) {
+        .garden { min-height: 260px; }
+        .action-hint { max-width: 58%; line-height: 1.4; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -178,33 +412,67 @@
   <body>
     <main>
       <header>
-        <p class="eyebrow">A little space to grow</p>
-        <h1>Our Garden</h1>
-        <p class="intro">Plant a flower, give it a little time, and come back to harvest. Everyone who visits shares the same garden.</p>
+        <p class="eyebrow">✦ A little space to grow together</p>
+        <h1>Garden <span class="moon" aria-hidden="true"></span></h1>
+        <p class="intro">A moonlit shared space where every visitor can leave something growing for the next person.</p>
+        <div class="status-row" aria-live="polite">
+          <span class="status-pill" id="connection">Connecting to the garden…</span>
+          <span class="status-pill" id="gardeners">• 0 gardeners connected</span>
+        </div>
       </header>
 
-      <section class="garden-card" aria-labelledby="garden-title">
-        <div class="board-heading">
-          <h2 id="garden-title">The community patch</h2>
-          <span id="connection" role="status">Connecting…</span>
-        </div>
-        <div class="plots" id="plots" aria-label="Shared garden plots"></div>
-        <p class="instructions">Choose an empty plot to plant. Flowers are ready to harvest after 15 seconds.</p>
-        <p id="message" role="status" aria-live="polite"></p>
+      <section class="garden" aria-label="The shared moonlit garden">
+        <p class="empty-note" id="emptyNote">Your flowers will grow here</p>
+        <div class="wishes" id="wishes" aria-label="Shared wishes"></div>
       </section>
 
-      <footer>Made to grow together 🌱</footer>
+      <section class="info-card" aria-label="About the garden">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        <p class="info-copy">One garden, shared by everyone. Every plant you add appears for all of us.</p>
+        <div class="info-actions">
+          <button class="button" id="sendWish" type="button" disabled>Send a wish</button>
+          <span id="wishCount">0 wishes shared</span>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <p class="action-hint">Leave something growing for the next person.</p>
+        <button class="button" id="clearGarden" type="button" disabled>Clear the garden</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
     </main>
 
+    <dialog id="wishDialog">
+      <form id="wishForm">
+        <h2>Send a wish into the garden</h2>
+        <p>Leave a little note for whoever visits next.</p>
+        <textarea id="wishText" maxlength="120" required placeholder="Write something kind…" aria-label="Your wish"></textarea>
+        <div class="dialog-footer">
+          <span id="characterCount">0 / 120</span>
+          <div class="dialog-actions">
+            <button class="button" id="cancelWish" type="button">Cancel</button>
+            <button class="button" id="submitWish" type="submit">Plant your wish</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
     <script>
-      const plotsElement = document.querySelector("#plots");
       const connectionElement = document.querySelector("#connection");
+      const gardenersElement = document.querySelector("#gardeners");
+      const wishesElement = document.querySelector("#wishes");
+      const wishCountElement = document.querySelector("#wishCount");
       const messageElement = document.querySelector("#message");
-      const buttons = [];
-      let gardenState = null;
+      const sendWishButton = document.querySelector("#sendWish");
+      const clearGardenButton = document.querySelector("#clearGarden");
+      const wishDialog = document.querySelector("#wishDialog");
+      const wishForm = document.querySelector("#wishForm");
+      const wishText = document.querySelector("#wishText");
+      const characterCount = document.querySelector("#characterCount");
       let socket;
       let reconnectTimer;
       let messageTimer;
+      let gardenState = { wishes: [], gardeners: 0 };
 
       function showMessage(message) {
         messageElement.textContent = message;
@@ -212,61 +480,35 @@
         messageTimer = setTimeout(() => { messageElement.textContent = ""; }, 3500);
       }
 
-      function sendAction(type, plotId) {
+      function renderGarden() {
+        const wishes = gardenState.wishes;
+        wishesElement.replaceChildren();
+        wishCountElement.textContent = `${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"} shared`;
+        gardenersElement.textContent = `• ${gardenState.gardeners} ${gardenState.gardeners === 1 ? "gardener" : "gardeners"} connected`;
+
+        for (const wish of wishes) {
+          const button = document.createElement("button");
+          button.className = "wish";
+          button.type = "button";
+          button.style.left = `${wish.x}%`;
+          button.style.top = `${wish.y}%`;
+          button.setAttribute("aria-label", `Shared wish: ${wish.text}`);
+
+          const message = document.createElement("span");
+          message.className = "wish-message";
+          message.textContent = wish.text;
+          button.append(message);
+          wishesElement.append(button);
+        }
+      }
+
+      function sendAction(type, extra = {}) {
         if (!socket || socket.readyState !== WebSocket.OPEN) {
           showMessage("Reconnecting to the garden. Please try again in a moment.");
-          return;
+          return false;
         }
-        socket.send(JSON.stringify({ type, plotId }));
-      }
-
-      function makePlot(id) {
-        const button = document.createElement("button");
-        button.className = "plot";
-        button.type = "button";
-        button.setAttribute("aria-label", `Garden plot ${id + 1}, empty`);
-        button.addEventListener("click", () => {
-          const plot = gardenState && gardenState.plots[id];
-          if (!plot) return;
-          sendAction(plot.plantedAt === null ? "plant" : "harvest", id);
-        });
-
-        const flower = document.createElement("span");
-        flower.className = "flower";
-        flower.setAttribute("aria-hidden", "true");
-        const label = document.createElement("span");
-        label.className = "plot-label";
-        button.append(flower, label);
-        plotsElement.append(button);
-        buttons.push({ button, flower, label });
-      }
-
-      function render() {
-        if (!gardenState) return;
-        const now = Date.now();
-        gardenState.plots.forEach((plot, id) => {
-          const { button, flower, label } = buttons[id];
-          if (plot.plantedAt === null) {
-            button.classList.remove("ready");
-            button.disabled = false;
-            button.setAttribute("aria-label", `Garden plot ${id + 1}, empty. Plant a flower.`);
-            flower.textContent = "";
-            label.textContent = "Plant";
-          } else if (now >= plot.readyAt) {
-            button.classList.add("ready");
-            button.disabled = false;
-            button.setAttribute("aria-label", `Garden plot ${id + 1}, flower ready to harvest.`);
-            flower.textContent = "🌼";
-            label.textContent = "Harvest";
-          } else {
-            const secondsLeft = Math.ceil((plot.readyAt - now) / 1000);
-            button.classList.remove("ready");
-            button.disabled = true;
-            button.setAttribute("aria-label", `Garden plot ${id + 1}, growing. ${secondsLeft} seconds remaining.`);
-            flower.textContent = "🌱";
-            label.textContent = `${secondsLeft}s`;
-          }
-        });
+        socket.send(JSON.stringify({ type, ...extra }));
+        return true;
       }
 
       function connect() {
@@ -275,8 +517,10 @@
         socket = new WebSocket(`${protocol}//${location.host}`);
 
         socket.addEventListener("open", () => {
-          connectionElement.textContent = "Connected";
-          connectionElement.classList.add("connected");
+          connectionElement.textContent = "Connected — let’s grow something!";
+          connectionElement.classList.remove("disconnected");
+          sendWishButton.disabled = false;
+          clearGardenButton.disabled = false;
         });
 
         socket.addEventListener("message", (event) => {
@@ -288,26 +532,62 @@
             return;
           }
 
-          if (message.type === "state") {
+          if (message.type === "state" && message.garden) {
             gardenState = message.garden;
-            render();
+            renderGarden();
           } else if (message.type === "error") {
             showMessage(message.message);
           }
         });
 
         socket.addEventListener("close", () => {
-          connectionElement.textContent = "Reconnecting…";
-          connectionElement.classList.remove("connected");
+          connectionElement.textContent = "Reconnecting to the garden…";
+          connectionElement.classList.add("disconnected");
+          sendWishButton.disabled = true;
+          clearGardenButton.disabled = true;
           reconnectTimer = setTimeout(connect, 2000);
         });
 
         socket.addEventListener("error", () => socket.close());
       }
 
-      for (let id = 0; id < 25; id += 1) makePlot(id);
+      sendWishButton.addEventListener("click", () => {
+        wishText.value = "";
+        characterCount.textContent = "0 / 120";
+        wishDialog.showModal();
+        wishText.focus();
+      });
+
+      wishText.addEventListener("input", () => {
+        characterCount.textContent = `${wishText.value.length} / 120`;
+      });
+
+      document.querySelector("#cancelWish").addEventListener("click", () => wishDialog.close());
+
+      wishForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = wishText.value.trim();
+        if (!text) {
+          wishText.focus();
+          return;
+        }
+        if (sendAction("add-wish", { text })) {
+          wishDialog.close();
+          showMessage("Your wish is growing in the garden.");
+        }
+      });
+
+      clearGardenButton.addEventListener("click", () => {
+        if (gardenState.wishes.length === 0) {
+          showMessage("The garden is already clear.");
+          return;
+        }
+        if (window.confirm("Clear all shared wishes from the garden?")) {
+          sendAction("clear-garden");
+        }
+      });
+
       connect();
-      setInterval(render, 1000);
     </script>
   </body>
 </html>
