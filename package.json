@@ -1,0 +1,13 @@
+{
+  "name": "the-garden-we-grow-together",
+  "version": "1.0.0",
+  "description": "A beginner-friendly real-time shared garden using WebSockets.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
